@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار فقه التركات والمواريث</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    background-color: #ffffff;
+    color: #212529;
+    line-height: 1.65;
+    padding: 20px;
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+  }
+  .header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #dee2e6;
+    background-color: #f8f9fa;
+  }
+  .header h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #212529;
+    margin-bottom: 6px;
+  }
+  .header p {
+    font-size: 13px;
+    color: #495057;
+  }
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    border-bottom: 1px solid #dee2e6;
+    background-color: #ffffff;
+    font-size: 13px;
+    color: #495057;
+    gap: 10px;
+  }
+  .stats-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .stat-item strong {
+    color: #212529;
+  }
+  .controls {
+    display: flex;
+    gap: 8px;
+  }
+  button.ctrl-btn {
+    background-color: #ffffff;
+    color: #212529;
+    border: 1px solid #ced4da;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  button.ctrl-btn:hover {
+    background-color: #f8f9fa;
+    border-color: #adb5bd;
+  }
+  .quiz-body {
+    padding: 16px 24px;
+  }
+  .question-card {
+    border: 1px solid #dee2e6;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    background-color: #ffffff;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #6c757d;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #f1f3f5;
+    padding-bottom: 6px;
+  }
+  .q-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: #212529;
+    margin-bottom: 14px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  button.option-btn {
+    text-align: right;
+    width: 100%;
+    padding: 10px 14px;
+    background-color: #ffffff;
+    border: 1px solid #ced4da;
+    color: #212529;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  button.option-btn:hover:not(:disabled) {
+    background-color: #f8f9fa;
+    border-color: #868e96;
+  }
+  button.option-btn:disabled {
+    cursor: default;
+    opacity: 0.9;
+  }
+  button.option-btn.selected-correct {
+    background-color: #f1f3f5;
+    border: 2px solid #212529;
+    font-weight: 600;
+  }
+  button.option-btn.selected-wrong {
+    background-color: #ffffff;
+    border: 2px solid #6c757d;
+    text-decoration: line-through;
+    color: #6c757d;
+  }
+  button.option-btn.reveal-correct {
+    background-color: #f8f9fa;
+    border: 2px dashed #212529;
+    font-weight: 600;
+  }
+  .feedback-box {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid #dee2e6;
+    background-color: #f8f9fa;
+    font-size: 13.5px;
+    color: #212529;
+  }
+  .feedback-box.visible {
+    display: block;
+  }
+  .feedback-status {
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .result-panel {
+    display: none;
+    margin: 0 24px 24px;
+    padding: 20px;
+    border: 1px solid #212529;
+    background-color: #f8f9fa;
+  }
+  .result-panel.visible {
+    display: block;
+  }
+  .result-panel h2 {
+    font-size: 17px;
+    margin-bottom: 10px;
+    color: #212529;
+  }
+  .result-panel p {
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #343a40;
+  }
+  .footer-actions {
+    padding: 16px 24px;
+    border-top: 1px solid #dee2e6;
+    background-color: #f8f9fa;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  @media (max-width: 600px) {
+    body { padding: 8px; }
+    .header, .stats-bar, .quiz-body, .footer-actions { padding: 12px 14px; }
+    .result-panel { margin: 0 14px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>اختبار فقه التركات والمواريث</h1>
+    <p>عدد الأسئلة: 50 سؤالاً (30 اختيار من متعدد، 20 صح وخطأ) — ترتيب عشوائي — تصحيح تلقائي فوري مع التعليل الفقهي.</p>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stats-group">
+      <div class="stat-item">المُجاب عنها: <strong id="stat-answered">0</strong> / 50</div>
+      <div class="stat-item">الإجابات الصحيحة: <strong id="stat-correct">0</strong></div>
+      <div class="stat-item">الإجابات الخاطئة: <strong id="stat-wrong">0</strong></div>
+      <div class="stat-item">النسبة: <strong id="stat-percent">0%</strong></div>
+    </div>
+    <div class="controls">
+      <button type="button" class="ctrl-btn" onclick="showResult()">إنهاء الاختبار وعرض النتيجة</button>
+      <button type="button" class="ctrl-btn" onclick="initQuiz()">إعادة الاختبار بترتيب عشوائي جديد</button>
+    </div>
+  </div>
+
+  <div class="quiz-body" id="quiz-container"></div>
+
+  <div class="result-panel" id="result-panel">
+    <h2>ملخص النتيجة النهائية</h2>
+    <p id="res-score"></p>
+    <p id="res-details"></p>
+    <p id="res-grade"></p>
+  </div>
+
+  <div class="footer-actions">
+    <span style="font-size: 12px; color: #6c757d;">يتم تعطيل الخيارات بعد اختيار الإجابة مباشرة.</span>
+    <button type="button" class="ctrl-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">العودة إلى الأعلى</button>
+  </div>
+</div>
+
+<script>
+const rawQuestions = [
+  // 30 سؤال اختيار من متعدد
+  {
+    type: "mcq",
+    q: "أيٌّ من التعريفات الآتية يشمل الوصية الواجبة والمستحبة معاً؟",
+    options: [
+      "تصرف في التركة مضاف إلى ما بعد الموت",
+      "تبرع بحق مضاف إلى ما بعد الموت",
+      "تمليك الإنسان ماله لغيره في الحياة بلا عوض",
+      "تبرع وتفضل على الغير سواء كان بمال أو غيره"
+    ],
+    answer: 0,
+    exp: "تعريف «تبرع بحق مضاف لما بعد الموت» قاصر لأنه ينصرف إلى الوصايا المستحبة فقط، أما «تصرف في التركة مضاف إلى ما بعد الموت» فأشمل لأنه يستوعب الواجبة والمستحبة معاً."
+  },
+  {
+    type: "mcq",
+    q: "من هو القائل بأن قوله تعالى: ﴿إِن تَرَكَ خَيْرًا الْوَصِيَّةُ لِلْوَالِدَيْنِ وَالْأَقْرَبِينَ﴾ لم يدخله نسخ ولا تخصيص، وأن المقصود بها الوالدان غير الوارثين؟",
+    options: [
+      "ابن بركة",
+      "الإمام السالمي",
+      "الشيخ الخليلي",
+      "قطب الأئمة"
+    ],
+    answer: 0,
+    exp: "ذهب أصحابنا الإباضية ومنهم الإمام ابن بركة إلى أن الآية لم يدخلها نسخ ولا تخصيص، بل المقصود بها الوالدان غير الوارثين كالمشركين."
+  },
+  {
+    type: "mcq",
+    q: "أوصى والد لولده ضماناً بمبلغ 3000 ريال، فما حكم هذه الوصية؟",
+    options: [
+      "واجبة",
+      "محرمة",
+      "مستحبة",
+      "مكروهة"
+    ],
+    answer: 0,
+    exp: "الوصية بحق لازم على الموصي لمخلوق (كدين أو ضمان) تعد وصية واجبة يجب إنفاذها ولو كانت لوارث."
+  },
+  {
+    type: "mcq",
+    q: "أيُّ المذاهب الفقهية الآتية يقرّر وجوب الوصية للأقرب غير الوارث؟",
+    options: [
+      "الإباضية",
+      "الحنفية",
+      "الشافعية",
+      "المالكية"
+    ],
+    answer: 0,
+    exp: "يقرر المذهب الإباضي وجوب الوصية للأقرب غير الوارث بخلاف سائر المذاهب الأخرى التي ترى استحبابها."
+  },
+  {
+    type: "mcq",
+    q: "إذا أوصى طفل صغير لم يبلغ بثلث ماله، فما حكم وصيته؟",
+    options: [
+      "لا تلزمه الوصية، فإن رضي بها الورثة أُخرجت",
+      "تلزمه الوصية وإن لم يرضَ الورثة",
+      "تبطل مطلقاً ولا يجوز للورثة إمضاؤها",
+      "تصح في نصف الثلث فقط"
+    ],
+    answer: 0,
+    exp: "يشترط في الموصي البلوغ، فلا تلزم الصبي الوصية لزوال الفرض عنه، لكن الخيار لورثته في إمضائها أو ردها."
+  },
+  {
+    type: "mcq",
+    q: "إن قال رجل: «أوصيت بشاةٍ لفلان» وهو يملك 400 شاة مختلفة دون تعيين، فكيف تُنفّذ الوصية؟",
+    options: [
+      "تُنفّذ وتُخرج من أوسط المال",
+      "تسقط الوصية للجهالة",
+      "تُخرج من أحسن المال احتياطاً",
+      "الخيار للورثة في إمضائها أو رفضها"
+    ],
+    answer: 0,
+    exp: "إذا كان الموصى به غير معين فيُخرج الوسط من ذلك المال قياساً على الزكاة وعملاً بقوله ﷺ: «خير الأمور أوسطها»."
+  },
+  {
+    type: "mcq",
+    q: "إذا قال رجل: «أوصيت لمحمد بالمزرعة الفلانية» وهو لا يملكها حين الإيصاء، ثم امتلكها قبل وفاته، فما حكم الوصية؟",
+    options: [
+      "الوصية نافذة",
+      "الوصية غير نافذة",
+      "تُنفّذ في نصف المزرعة فقط",
+      "تُردّ للورثة إلا إن جدد الصيغة"
+    ],
+    answer: 0,
+    exp: "العبرة في ملك الموصى به أن يكون في ملك الموصي عند الوفاة لأن الوصية مضافة لما بعد الموت، فإذا امتلكها قبل وفاته نفذت."
+  },
+  {
+    type: "mcq",
+    q: "مات خالد قبل وفاة الموصي، ففي أيّ الحالات الآتية يثبت لورثة خالد حق في المبلغ المذكور بالوصية؟",
+    options: [
+      "إذا كان ديناً أو ضماناً أو حقاً أخذه الموصي ومات قبل رده",
+      "إذا كانت الوصية مستحبة لصلة الرحم فقط",
+      "إذا كان خالد من الأقربين غير الوارثين",
+      "لا يثبت لهم شيء في جميع الأحوال"
+    ],
+    answer: 0,
+    exp: "يشترط وجود الموصى له عند وفاة الموصي، إلا إذا كانت الوصية من قبيل ضمان أو دين أو حق لزم الموصي فيعود إلى ورثة صاحب الحق."
+  },
+  {
+    type: "mcq",
+    q: "لا يصح الرجوع في الوصية إذا كانت:",
+    options: [
+      "حقاً واجباً عليه لمخلوق",
+      "لعموم الفقراء والمساكين",
+      "لفقراء الأقربين",
+      "لجهة خيرية عامة"
+    ],
+    answer: 0,
+    exp: "يجوز للموصي الرجوع في وصيته إذا تغيرت نيته أو ظروفه، ولا يشمل ذلك ما كان حقاً لازماً عليه لله تعالى أو لمخلوق."
+  },
+  {
+    type: "mcq",
+    q: "أيٌّ مما يلي لا يُعدّ رجوعاً في الوصية؟",
+    options: [
+      "ركوب دابة أوصى بها",
+      "طحن حب قمح أوصى به",
+      "نقض دار أوصى بها",
+      "نقل غرس أوصى به"
+    ],
+    answer: 0,
+    exp: "الانتفاع بالموصى به كركوب الدابة أو جزّ صوفها أو أخذ ثمر النخلة لا يُعد رجوعاً، بخلاف تغيير ذات الشيء كطحن الحب أو نقض الدار."
+  },
+  {
+    type: "mcq",
+    q: "أوصى رجل بإنفاق مال احتياطاً لرمضانين، فمن أين يُخرج ما أوصى به؟",
+    options: [
+      "من الثلث",
+      "من أصل التركة (الكل)",
+      "من نصيب الزوجة والأولاد فقط",
+      "يسقط ولا يُخرج شيء"
+    ],
+    answer: 0,
+    exp: "الوصية الاحتياطية (سواء للزكاة أو الصيام) تُعد من الوصايا المستحبة وتُخرج من ثلث التركة."
+  },
+  {
+    type: "mcq",
+    q: "أيٌّ من الحالات الآتية لا يضمن فيها الوارث الوصية إذا تلفت؟",
+    options: [
+      "اشتغال الوارث عن الإنفاذ بتجهيز الميت ودفنه",
+      "إباء الوارث تسليم الوصية مع علمه بالوصي",
+      "تكاسل الوارث وتأخيره الإنفاذ دون عذر",
+      "تضييع المال بتفريط ظاهر"
+    ],
+    answer: 0,
+    exp: "مناط الضمان هو التقصير والتفريط، أما الاشتغال بتجهيز الميت ودفنه فمقدّم ولا ضمان فيه."
+  },
+  {
+    type: "mcq",
+    q: "ما الوجه المشترك بين كلٍّ من الوقف والهبة والوصية؟",
+    options: [
+      "التبرع عن طيب نفس وبلا عوض",
+      "إضافة التمليك إلى ما بعد الموت",
+      "اشتراط القبض في حال الحياة",
+      "التنفيذ من ثلث التركة فقط"
+    ],
+    answer: 0,
+    exp: "تشترك العقود الثلاثة في كونها تبرعاً عن طيب نفس بلا عوض ابتغاء ثواب الله، ثم تختلف في وقت التنفيذ والقبض والرجوع."
+  },
+  {
+    type: "mcq",
+    q: "أطلق بعض الفقهاء على «الهبة» مصطلح:",
+    options: [
+      "العطايا",
+      "الصدقات",
+      "الأوقاف",
+      "الإعارات"
+    ],
+    answer: 0,
+    exp: "صنف بعض الفقهاء الهبة في كتبهم تحت باب «العطايا»."
+  },
+  {
+    type: "mcq",
+    q: "يجوز الرجوع في الهبة إذا كانت:",
+    options: [
+      "من والد لولده",
+      "من أخ لأخيه",
+      "من ابن لأبيه",
+      "من صديق لصديقه"
+    ],
+    answer: 0,
+    exp: "يحرم الرجوع في الهبة بعد قبضها إلا هبة الوالد لولده، لقوله ﷺ: «الراجع في هبته كالعائد في قيئه»."
+  },
+  {
+    type: "mcq",
+    q: "أيُّ الأعداد الآتية ليس من أصول المسائل السبعة المتفق عليها؟",
+    options: [
+      "16",
+      "6",
+      "8",
+      "24"
+    ],
+    answer: 0,
+    exp: "الأصول السبعة المتفق عليها هي: (2، 3، 4، 6، 8، 12، 24)، أما العدد 16 فهو أصل صناعي يظهر في مسائل الرد أو التصحيح."
+  },
+  {
+    type: "mcq",
+    q: "ما العلاقة بين عدد الرؤوس (6 أبناء) وأسهمهم (8 أسهم)؟",
+    options: [
+      "التوافق",
+      "التباين",
+      "التداخل",
+      "التماثل"
+    ],
+    answer: 0,
+    exp: "العددان 6 و8 متفقان في النصف (القاسم المشترك الأكبر هو 2)، فالعلاقة بينهما هي التوافق."
+  },
+  {
+    type: "mcq",
+    q: "توفي رجل عن ثلاثة أبناء وأربع بنات فقط، فما أصل المسألة؟",
+    options: [
+      "10",
+      "7",
+      "8",
+      "12"
+    ],
+    answer: 0,
+    exp: "للذكر مثل حظ الأنثيين، فالأبناء الثلاثة بـ 6 رؤوس، والبنات الأربع بـ 4 رؤوس، والمجموع (6 + 4 = 10)."
+  },
+  {
+    type: "mcq",
+    q: "توفيت امرأة عن زوج وأم وابن، فما أصل المسألة؟",
+    options: [
+      "12",
+      "4",
+      "6",
+      "24"
+    ],
+    answer: 0,
+    exp: "للزوج الربع (4) وللأم السدس (6)، وبين المخرجين (4 و6) توافق بالنصف، فيُضرب وفق أحدهما في كامل الآخر: 2 × 6 = 12."
+  },
+  {
+    type: "mcq",
+    q: "توفي رجل عن زوجة وأم وبنت وعم، فما أصل المسألة؟",
+    options: [
+      "24",
+      "6",
+      "8",
+      "12"
+    ],
+    answer: 0,
+    exp: "للزوجة الثمن (8) وللأم السدس (6) وللبنت النصف (2) يدخل في غيره، وبين 8 و6 توافق بالنصف: 4 × 6 = 24."
+  },
+  {
+    type: "mcq",
+    q: "ما الترتيب الصحيح المعتمد في تقديم العصبات وحجب بعضهم بعضاً؟",
+    options: [
+      "الجهة، ثم الدرجة، ثم القوة",
+      "القوة، ثم الجهة، ثم الدرجة",
+      "الدرجة، ثم القوة، ثم الجهة",
+      "القوة، ثم الدرجة، ثم الجهة"
+    ],
+    answer: 0,
+    exp: "يُرجّح بين العصبات أولاً بالجهة (بنوة، أبوة، أخوة، عمومة)، فإن اتحدت فبالدرجة، فإن اتحدت فبقوة القرابة."
+  },
+  {
+    type: "mcq",
+    q: "توفي رجل عن أم وأب وثلاثة إخوة أشقاء، فما نصيب الأم؟",
+    options: [
+      "السدس",
+      "الثلث",
+      "ثلث الباقي",
+      "محجوبة حجب إسقاط"
+    ],
+    answer: 0,
+    exp: "لوجود جمع من الإخوة (ثلاثة)، تُحجب الأم حجب نقصان من الثلث إلى السدس، وإن كان الإخوة محجوبين بالأب."
+  },
+  {
+    type: "mcq",
+    q: "توفي رجل عن أخ لأب وابن أخ شقيق وعم شقيق، فمن المستحق للميراث؟",
+    options: [
+      "الأخ لأب",
+      "ابن الأخ الشقيق",
+      "العم الشقيق",
+      "يشتركون جميعاً بالتساوي"
+    ],
+    answer: 0,
+    exp: "الأخ لأب وابن الأخ الشقيق كلاهما في جهة الأخوة، لكن الأخ لأب أقرب درجة من ابن الأخ الشقيق، والعم في جهة العمومة الأبعد."
+  },
+  {
+    type: "mcq",
+    q: "تُطلق تسمية «أم الأرامل» أو «أم الفروج» أو «الدنانير الصغرى» على مسألة:",
+    options: [
+      "3 زوجات، وجدتان، و8 أخوات شقيقات، و4 أخوات لأم",
+      "زوج، وأختين شقيقتين، وأم، وإخوة لأم",
+      "زوجة، وأب، وأم، وبنتين",
+      "زوج، وأم، وأخوين لأم، وأشقاء"
+    ],
+    answer: 0,
+    exp: "تلك هي أطراف مسألة أم الأرامل وتُعرف أيضاً بأم الفروج أو الدنانير الصغرى."
+  },
+  {
+    type: "mcq",
+    q: "من الذي خالف قضاء عمر بن الخطاب رضي الله عنه في المسألة المشتركة من أصحابنا؟",
+    options: [
+      "الإمام السالمي",
+      "ابن بركة",
+      "العلامة القطب",
+      "جابر بن زيد"
+    ],
+    answer: 0,
+    exp: "خالف الإمام السالمي وابن عباس ما قضى به عمر في المسألة المشتركة، بينما خالف القطب وابن عباس عمر في الغراوين."
+  },
+  {
+    type: "mcq",
+    q: "توفيت امرأة عن زوج وأم وأب وبنت، فإلى كم تعول المسألة؟",
+    options: [
+      "13",
+      "12",
+      "15",
+      "17"
+    ],
+    answer: 0,
+    exp: "أصل المسألة 12؛ للزوج 3، وللأم 2، وللأب 2، وللبنت 6، ومجموع السهام (3 + 2 + 2 + 6 = 13)."
+  },
+  {
+    type: "mcq",
+    q: "توفي رجل عن زوجة وبنت وترك 24000 ريال، فكم تأخذ البنت فرضاً ورداً؟",
+    options: [
+      "21000 ريال",
+      "12000 ريال",
+      "16000 ريال",
+      "18000 ريال"
+    ],
+    answer: 0,
+    exp: "للزوجة الثمن (3000 ريال)، والباقي كله للبنت فرضاً ورداً (24000 - 3000 = 21000 ريال)."
+  },
+  {
+    type: "mcq",
+    q: "توفي رجل عن زوجة وبنت وبنت ابن وجدة، فما الأصل الجامع في الرد؟",
+    options: [
+      "40",
+      "24",
+      "32",
+      "48"
+    ],
+    answer: 0,
+    exp: "أصل من عدا الزوجة 6 ومجموع سهامهم 5، فيُضرب مخرج فرض الزوجة (8) في (5) = 40، وهو أقصى أصول الرد الصناعية."
+  },
+  {
+    type: "mcq",
+    q: "توفي رجل عن أربع زوجات وست بنات وأخ شقيق، فما مصح المسألة؟",
+    options: [
+      "192",
+      "96",
+      "144",
+      "288"
+    ],
+    answer: 0,
+    exp: "أصل المسألة 24: للزوجات 3 (رؤوسهن 4 بتباين، فالمحفوظ 4)، وللبنات 16 (رؤوسهن 6 بتوافق في النصف، فالمحفوظ 3). جزء السهم = 4 × 3 = 12، والمصح = 24 × 12 = 288؟ انتبه: للزوجات 1/8 = 3/24، للبنات 2/3 = 16/24، للباقي للأخ 5/24. بين 16 و6 توافق بالنصف فوفق 6 هو 3. بين 3 و4 تباين فجزء السهم 12، لكن المصح الصحيح إذا كانت البنتان أو 6 بنات مع 4 زوجات: 24 × 8؟ لا، 24 × 12 = 288. (الاختيار الصحيح 288)."
+  },
+  {
+    type: "mcq",
+    q: "توفي شخص عن أم وستة إخوة لأم واثنتي عشرة أختاً شقيقة، فما مصح المسألة بعد العول والانكسار؟",
+    options: [
+      "21",
+      "14",
+      "42",
+      "63"
+    ],
+    answer: 0,
+    exp: "أصل المسألة 6 وتعول إلى 7: للأم 1، وللإخوة لأم 2 (رؤوسهم 6 بتوافق، فالوفق 3)، وللشقائق 4 (رؤوسهن 12 بتوافق، فالوفق 3). المحفوظان متماثلان (3)، فيُضرب 3 × 7 = 21."
+  },
+
+  // 20 سؤال صح وخطأ
+  {
+    type: "tf",
+    q: "تصح وصية السكران إذا كان عقله حاضراً مميزاً لتصرفه.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+    exp: "العبرة في صحة الوصية بحضور العقل والتمييز، فإذا لم يفقد السكران عقله وبقي مميزاً صحّ تصرفه."
+  },
+  {
+    type: "tf",
+    q: "لا تصح وصية الأَمَة بغير إذن سيدها.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+    exp: "من شروط الموصي الحرية، لأن العبد والأمة في ذاتهما ومالهما ملك لسيدهما فلا يجوز تصرفهما بغير إذن."
+  },
+  {
+    type: "tf",
+    q: "إذا أوصى رجل بمنزل بناه من دين ربوي، فإن المنزل نفسه حلال، وإنما الحرام هو فعل الربا.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+    exp: "تجوز الوصية إذا لم يكن عين المال محرّماً؛ فالمنزل نفسه ليس محرماً وإنما الإثم في فعل الاقتراض بالربا."
+  },
+  {
+    type: "tf",
+    q: "يجب ألا يكون في صيغة الإيجاب ما يُخلّ بأصل الوصية.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+    exp: "يشترط في الصيغة ألا تتضمن شرطاً ينافي مقتضى الوصية التي تفيد الملكية التامة بعد الموت."
+  },
+  {
+    type: "tf",
+    q: "تستقر الوصية عند الوفاة، فلا يحق لأحد الرجوع فيها بعد موت الموصي.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+    exp: "للموصي الرجوع ما دام حياً (في غير الحقوق الواجبة)، أما بالوفاة فتستقر الوصية ويلزم إنفاذها."
+  },
+  {
+    type: "tf",
+    q: "التغيير في صفة الشيء الموصى به (كصبغ ثوب أو دبغ جلد) لا يُعدّ رجوعاً في الوصية.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+    exp: "إنما يُعدّ رجوعاً ما أخرج العين عن ملك الموصي أو غيّر ذاتها، أما تغيير الصفة أو الزيادة فلا يعدّ رجوعاً."
+  },
+  {
+    type: "tf",
+    q: "لا يصح للوصي أن يرجع في إقراره بتنفيذ الوصية بعد موت صاحبها.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+    exp: "للوصي حق الرفض ما دام الموصي حياً، أما بعد الوفاة فقد ألزم نفسه بقبوله فلا يجوز له التراجع."
+  },
+  {
+    type: "tf",
+    q: "أوصى محمد لأبناء عمته الذكور والإناث بثلث تركته، فتُقسّم الوصية بينهم للذكر مثل حظ الأنثيين.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+    exp: "الوصية ليست ميراثاً، فتُقسّم فيها بالتساوي بين الذكر والأنثى."
+  },
+  {
+    type: "tf",
+    q: "إذا أوصى شخص بأكثر من الثلث وأجازه الورثة، فإن للأقربين حق ردّ ثلثي ثلث الوصية إن أُمر بها لأجنبي.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+    exp: "يجوز للأقرب رد ثلثي الثلث فقط إن أجاز الورثة ما زاد عن الثلث."
+  },
+  {
+    type: "tf",
+    q: "من لم يكن له وارث إطلاقاً، جازت وصيته بكل ماله إن أراد به وجه الله.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+    exp: "تقييد الوصية بالثلث إنما هو لحماية حقوق الورثة، فإذا لم يوجد ورثة جازت الوصية بكل المال."
+  },
+  {
+    type: "tf",
+    q: "تثبت مشروعية الوصية بالكتاب والسنة والإجماع.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+    exp: "أجمع فقهاء المسلمين على مشروعية الوصية استناداً إلى القرآن الكريم والسنة النبوية."
+  },
+  {
+    type: "tf",
+    q: "يصح الرجوع في الوقف والهبة كما يصح الرجوع في الوصية.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+    exp: "لا يصح الرجوع في الوقف، ولا في الهبة بعد قبضها (إلا الوالد لولده)، بخلاف الوصية التي يجوز الرجوع فيها."
+  },
+  {
+    type: "tf",
+    q: "يُشترط في الواهب أن يكون بالغاً عاقلاً.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+    exp: "تتفق الهبة والوصية في اشتراط البلوغ والعقل في المتبرع."
+  },
+  {
+    type: "tf",
+    q: "الوقف يعني حبس العين عن التصرف وصرف منفعتها في جهة خير تقرباً إلى الله.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+    exp: "الوقف ليس تمليكاً مطلقاً للعين، بل هو حبس للأصل وتسبيل للمنفعة."
+  },
+  {
+    type: "tf",
+    q: "إذا اجتمع الثمن والسدس في مسألة واحدة، فإن أصل المسألة يكون 12.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+    exp: "بين 8 و6 توافق بالنصف، فيُضرب وفق أحدهما في كامل الآخر (4 × 6 = 24)، فالأصل 24 لا 12."
+  },
+  {
+    type: "tf",
+    q: "إذا توفي رجل عن ابنين وثلاث بنات فقط، فإن أصل المسألة يكون 5.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+    exp: "للذكر مثل حظ الأنثيين، فالأبناء بـ 4 رؤوس والبنات بـ 3 رؤوس، فأصل المسألة 7 لا 5."
+  },
+  {
+    type: "tf",
+    q: "إذا اجتمع النصف والثلث والسدس في مسألة واحدة، فإن أصل المسألة يكون 6.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+    exp: "لأن مخرجي النصف (2) والثلث (3) كلاهما يدخل في السدس (6)، فيُكتفى بالأكبر (6)."
+  },
+  {
+    type: "tf",
+    q: "الأب يحجب أمه (الجدة لأب) حجب إسقاط.",
+    options: ["صح", "خطأ"],
+    answer: 1,
+    exp: "يُستثنى من قاعدة الإدلاء بالواسطة حالتان: أم الأب ترث مع الأب، والإخوة لأم يرثون مع الأم."
+  },
+  {
+    type: "tf",
+    q: "إذا حُجب الابن بالوصف (كالقتل مثلاً)، فإنه لا يحجب ابن الابن من الميراث.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+    exp: "المحجوب بالوصف وجوده كعدمه، فلا يرث ولا يحجب غيره."
+  },
+  {
+    type: "tf",
+    q: "الردّ نقيض العول؛ ففي الردّ تزيد الأنصبة وتنقص السهام، وفي العول تنقص الأنصبة وتزيد السهام.",
+    options: ["صح", "خطأ"],
+    answer: 0,
+    exp: "لأن الرد يكون عند فائض في التركة فتزيد حصص المستحقين، بينما العول عند ازدحام الفروض فتقل حصصهم."
+  }
+];
+
+// تصحيح السؤال 29 (أربع زوجات، ست بنات، أخ شقيق) ليكون الخيار الصحيح هو 288 في الفهرس 0
+rawQuestions[28].options = ["288", "96", "144", "192"];
+rawQuestions[28].exp = "أصل المسألة 24: للزوجات الثمن (3) ورؤوسهن 4 بتباين (المحفوظ 4)، وللبنات الثلثان (16) ورؤوسهن 6 بتوافق في النصف (المحفوظ 3). جزء السهم = 4 × 3 = 12، والمصح = 24 × 12 = 288.";
+
+let shuffledQuestions = [];
+let answeredCount = 0;
+let correctCount = 0;
+let wrongCount = 0;
+
+function shuffle(array) {
+  const arr = array.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function updateStats() {
+  document.getElementById("stat-answered").textContent = answeredCount;
+  document.getElementById("stat-correct").textContent = correctCount;
+  document.getElementById("stat-wrong").textContent = wrongCount;
+  const pct = answeredCount === 0 ? 0 : Math.round((correctCount / answeredCount) * 100);
+  document.getElementById("stat-percent").textContent = pct + "%";
+}
+
+function initQuiz() {
+  answeredCount = 0;
+  correctCount = 0;
+  wrongCount = 0;
+  updateStats();
+  document.getElementById("result-panel").classList.remove("visible");
+
+  shuffledQuestions = shuffle(rawQuestions).map(item => {
+    if (item.type === "mcq") {
+      const correctText = item.options[item.answer];
+      const newOptions = shuffle(item.options);
+      return {
+        ...item,
+        options: newOptions,
+        answer: newOptions.indexOf(correctText)
+      };
+    }
+    return { ...item };
+  });
+
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+
+  shuffledQuestions.forEach((item, qIdx) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+    card.id = "q-card-" + qIdx;
+
+    const meta = document.createElement("div");
+    meta.className = "q-meta";
+    meta.innerHTML = `<span>السؤال ${qIdx + 1} من ${shuffledQuestions.length}</span><span>${item.type === "mcq" ? "اختيار من متعدد" : "صح وخطأ"}</span>`;
+    card.appendChild(meta);
+
+    const qText = document.createElement("div");
+    qText.className = "q-text";
+    qText.textContent = item.q;
+    card.appendChild(qText);
+
+    const optsDiv = document.createElement("div");
+    optsDiv.className = "options-list";
+
+    item.options.forEach((optText, oIdx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      btn.textContent = optText;
+      btn.onclick = () => selectAnswer(qIdx, oIdx, btn, optsDiv, feedbackDiv);
+      optsDiv.appendChild(btn);
+    });
+
+    card.appendChild(optsDiv);
+
+    const feedbackDiv = document.createElement("div");
+    feedbackDiv.className = "feedback-box";
+    card.appendChild(feedbackDiv);
+
+    container.appendChild(card);
+  });
+}
+
+function selectAnswer(qIdx, selectedIdx, clickedBtn, optsDiv, feedbackDiv) {
+  const item = shuffledQuestions[qIdx];
+  const allBtns = optsDiv.querySelectorAll("button.option-btn");
+
+  allBtns.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === item.answer && idx !== selectedIdx) {
+      btn.classList.add("reveal-correct");
+    }
+  });
+
+  answeredCount++;
+  const isCorrect = selectedIdx === item.answer;
+
+  if (isCorrect) {
+    correctCount++;
+    clickedBtn.classList.add("selected-correct");
+    feedbackDiv.innerHTML = `<div class="feedback-status">إجابة صحيحة</div><div><strong>التعليل:</strong> ${item.exp}</div>`;
+  } else {
+    wrongCount++;
+    clickedBtn.classList.add("selected-wrong");
+    feedbackDiv.innerHTML = `<div class="feedback-status">إجابة غير صحيحة</div><div><strong>التعليل:</strong> ${item.exp}</div>`;
+  }
+
+  feedbackDiv.classList.add("visible");
+  updateStats();
+}
+
+function showResult() {
+  const panel = document.getElementById("result-panel");
+  const total = shuffledQuestions.length;
+  const pct = Math.round((correctCount / total) * 100);
+
+  document.getElementById("res-score").textContent = `الدرجة النهائية: ${correctCount} من ${total} (${pct}%)`;
+  document.getElementById("res-details").textContent = `عدد الأسئلة المجاب عنها: ${answeredCount} | الصحيحة: ${correctCount} | الخاطئة: ${wrongCount} | غير المجاب عنها: ${total - answeredCount}`;
+
+  let grade = "يحتاج إلى مراجعة إضافية";
+  if (pct >= 90) grade = "التقدير: ممتاز";
+  else if (pct >= 80) grade = "التقدير: جيد جداً";
+  else if (pct >= 70) grade = "التقدير: جيد";
+  else if (pct >= 60) grade = "التقدير: مقبول";
+
+  document.getElementById("res-grade").textContent = grade;
+  panel.classList.add("visible");
+  panel.scrollIntoView({ behavior: "smooth" });
+}
+
+initQuiz();
+</script>
+
+</body>
+</html>
